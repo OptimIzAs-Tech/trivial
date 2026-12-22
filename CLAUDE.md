@@ -44,3 +44,25 @@ Antes de construir un módulo, una pantalla o una función nueva:
    aquí.
 
 El porqué está en el catálogo, en `decisiones/2026-11-17-proyectos-independientes.md`.
+
+## Usuarios y contraseñas de pruebas: en Control Hub
+
+Los usuarios de pruebas y sus contraseñas se guardan en **Control Hub**, en «Contraseñas», dentro
+de su proyecto, y **se cogen de ahí**. Este proyecto todavía no está dado de alta en Control Hub: si hace falta guardar una cuenta, se pide antes el alta.
+
+```bash
+control-hub contrasenas --proyecto <prefijo>                 # qué usuarios hay, sin sus contraseñas
+control-hub contrasena ver <usuario> --proyecto <prefijo>    # escribe solo la contraseña
+generar-o-leer-clave | control-hub contrasena guardar --usuario <usuario> --descripcion "Pruebas: para qué es" --proyecto <prefijo>
+```
+
+- **Antes de crear un usuario de pruebas o de pedir una contraseña**, mira si ya está allí.
+- Si creas uno, guárdalo en el momento, con «Pruebas» en la descripción y dónde se entra. Si
+  cambias una contraseña, cámbiala también allí (en el panel).
+- La contraseña no se escribe en el repositorio, en documentos ni en el chat: se usa dentro de la
+  misma orden, `CLAVE="$(control-hub contrasena ver <usuario> --proyecto <prefijo>)" guion-de-prueba`.
+- Las de datos de ejemplo que solo sirven en local pueden seguir en su semilla, y se apuntan
+  también allí.
+- Las de **producción** no se leen con la orden: solo están en el panel.
+- Solo entra el personal. Si no tienes acceso o la orden no está instalada, pídelo; no te inventes
+  una cuenta.
